@@ -76,19 +76,19 @@ El proyecto se construyó en Packet Tracer con los siguientes 10 dispositivos:
 
 ### 2.3 · Retos encontrados y cómo se resolvieron
 
-> ⚠️ **Hallazgo 1 — Máscara inconsistente en el enlace WAN**
+> **Hallazgo 1 — Máscara inconsistente en el enlace WAN**
 > 
 > La configuración capturada muestra `Gateway Fa0/0 = 192.168.100.1/30` pero `Router1 Fa0/0 = 192.168.100.2/24`. Una máscara `/24` en ese extremo hace que Router1 crea tener toda la red `192.168.100.0/24` como local, lo que puede ocultar problemas de ruteo en vez de resolverlos. **Solución aplicada:** unificar ambos extremos a `/30` (solo 2 hosts útiles: .1 y .2), como quedó reflejado en el diagrama de esta wiki.
 
-> ⚠️ **Hallazgo 2 — Gateway por defecto incorrecto en Nodo_2**
+> **Hallazgo 2 — Gateway por defecto incorrecto en Nodo_2**
 > 
 > `Nodo_2` tiene `IP 192.168.10.11/24` pero su `Default GW` capturado es `192.168.100.1` (la IP del otro lado del router, no de su propia LAN). Esto rompe el alcance hacia la plataforma para ese nodo específico. **Solución aplicada:** corregir el gateway de Nodo_2 a `192.168.10.1`, igual que Nodo_1 y Nodo_3.
 
-> ⚠️ **Hallazgo 3 — RIP configurado sin redes anunciadas**
+> **Hallazgo 3 — RIP configurado sin redes anunciadas**
 > 
 > Router1 tiene `router rip` en su configuración pero sin sentencias `network`; el alcance entre `192.168.10.0/24` y `192.168.20.0/24` depende por completo de las rutas estáticas ya presentes (`ip route 192.168.10.0 ... 192.168.100.1` en Router1 e `ip route 192.168.20.0 ... 192.168.100.2` en Gateway). Como diseño de laboratorio funciona, pero no es tolerante a cambios de direccionamiento. **Recomendación:** completar RIP con las sentencias `network` correspondientes (o retirar el proceso RIP vacío) para que el ruteo sea dinámico y no dependa de rutas fijas.
 
-> ℹ️ **Nota de compatibilidad con Packet Tracer**
+> **Nota de compatibilidad con Packet Tracer**
 > 
 > De los 10 dispositivos del `.pkt`, 5 son directamente re-exportables sin cambios (Router1, Gateway, MQTT, PC1, PDU). Los otros 5 — `Nodo_1`, `Nodo_2`, `Nodo_3` (MCU-PT genéricos) y `Switch0`/`Switch1` (Switch-PT genérico) — usan modelos base sin submodelo explícito; para un re-empaquetado 100% fiel se mapean a modelos concretos soportados (switches → 2960-24TT; nodos MCU → el smart-thing IoT más cercano al rol de sensor hídrico/meteorológico), preservando IP, enlaces y rol funcional. No fue necesario aplicar esa sustitución para esta wiki porque el archivo ya fue construido y validado directamente en Packet Tracer.
 
