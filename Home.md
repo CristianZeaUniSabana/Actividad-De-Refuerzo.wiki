@@ -23,16 +23,9 @@ MQTT es el protocolo elegido para el intercambio de datos porque es liviano (enc
 | **Broker** | `MQTT (Server-PT)` | Recibe publicaciones y las distribuye a los suscriptores; actúa también como plataforma IoT de registro (`IoT Registration: enabled`). |
 | **Suscriptor** | `PC1` | Tablero de observación / usuario final que consulta el estado de los puntos críticos vía HTTP/dashboard sobre la plataforma. |
 
-### Diagrama del ecosistema IoT
-<img width="723" height="285" alt="imagen" src="https://github.com/user-attachments/assets/e2560f1c-27f3-4682-a5c6-063bdf647384" />
+### Topologia de Red
 
-*El diagrama interactivo equivalente (con colores por rol) fue generado en NetPilot a partir de la topología decodificada de `iot.pkt` y se comparte junto a esta wiki.*
-
-**Leyenda:**
-* 🔘 Host / nodo sensor
-* 🟢 Switch
-* 🔵 Router
-* 🟣 Servidor / broker
+<img width="456" height="362" alt="imagen" src="https://github.com/user-attachments/assets/0dfc85bf-5ea2-425a-9dc0-a1509817ff0b" />
 
 ### Direccionamiento IP
 
